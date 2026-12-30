@@ -76,12 +76,12 @@ class TestReadLlmConfig:
         config = read_llm_config(
             {
                 **FEDERATION_ENV,
-                "ANTHROPIC_MODEL_CHAT": "claude-sonnet-5-5",
+                "ANTHROPIC_MODEL_CHAT": "claude-sonnet-5-6",
                 "ANTHROPIC_WORKSPACE_ID": "wrkspc_test",
                 "BEDROCK_MODEL_ID": "jp.anthropic.other",
             }
         )
-        assert config.anthropic_model == "claude-sonnet-5-5"
+        assert config.anthropic_model == "claude-sonnet-5-6"
         assert config.federation.workspace_id == "wrkspc_test"
         assert config.bedrock_model == "jp.anthropic.other"
 
