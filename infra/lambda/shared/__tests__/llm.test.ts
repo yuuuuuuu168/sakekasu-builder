@@ -150,11 +150,11 @@ describe('readLlmConfig', () => {
   it('モデルとワークスペースは環境変数で変えられる', () => {
     const config = readLlmConfig('ANTHROPIC_MODEL_OCR', 'claude-haiku-5-5', {
       BEDROCK_MODEL_ID: BEDROCK_MODEL,
-      ANTHROPIC_MODEL_OCR: 'claude-sonnet-5-5',
+      ANTHROPIC_MODEL_OCR: 'claude-sonnet-5-6',
       ANTHROPIC_WORKSPACE_ID: 'wrkspc_test',
       ...FEDERATION_ENV,
     });
-    expect(config.anthropicModel).toBe('claude-sonnet-5-5');
+    expect(config.anthropicModel).toBe('claude-sonnet-5-6');
     expect(config.federation?.workspaceId).toBe('wrkspc_test');
   });
 });
@@ -195,8 +195,8 @@ describe('頼み方の組み立て', () => {
 
   it('tool を強制できないモデルでは auto にする（強制すると 400 になる）', () => {
     expect(canForceToolChoice('claude-haiku-5-5')).toBe(true);
-    expect(canForceToolChoice('claude-sonnet-5-5')).toBe(false);
-    expect(buildAnthropicRequest('claude-sonnet-5-5', REQUEST).tool_choice).toEqual({
+    expect(canForceToolChoice('claude-sonnet-5-6')).toBe(false);
+    expect(buildAnthropicRequest('claude-sonnet-5-6', REQUEST).tool_choice).toEqual({
       type: 'auto',
     });
   });

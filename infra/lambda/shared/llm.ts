@@ -115,7 +115,7 @@ export function fallbackReason(error: unknown): string | undefined {
 /**
  * 結果を受け取る tool を強制できるモデルか。
  *
- * Haiku は `tool_choice: { type: 'tool' }` を受け付ける。Sonnet 5.5 / Opus 5.5 などは 400 を返すので、
+ * Haiku は `tool_choice: { type: 'tool' }` を受け付ける。Sonnet 5.6 / Opus 5.6 などは 400 を返すので、
  * 精度不足でモデルを上げたときは auto にして、tool の説明文（「必ずこの tool を1回だけ呼び出すこと」）で
  * 呼ばせる。呼ばなかったときは、強制していても欠けたときと同じく「読めなかった」として扱われる
  */

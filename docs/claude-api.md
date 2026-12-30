@@ -14,6 +14,8 @@ Bedrock の実装は消していない。Claude API がクレジット切れ・�
 
 モデルは 3 つとも Haiku 5.5 から始める。精度が足りなければ環境変数（下の表）で上げる。
 
+控えは Haiku 4.5 のままにしている。Bedrock にも `jp.anthropic.claude-haiku-5-5` はあるが、このアカウントではモデルの利用契約が無く、1 分あたりのトークン数の上限も 0 で呼べない（2026-12-30 に確認）。上げるなら、先に利用契約と上限の引き上げを済ませる。モデルの世代も変わるので、`temperature` を外す変更も要る。
+
 Claude API には **API キーを持たずに入る**（[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/wif-providers/aws)）。実行ロールで STS の `GetWebIdentityToken` を呼んで AWS が署名した JWT をもらい、SDK が Anthropic の短命のトークンと交換する。秘密の値はどこにも置かない。sakekasu-kakeibo と同じ仕組みで、AWS アカウントの Outbound web identity federation と Claude Console の発行者は kakeibo と共有している。
 
 ```
@@ -88,7 +90,7 @@ fields @timestamp, @message
 | 項目 | Claude API | Bedrock（控え） |
 | --- | --- | --- |
 | `temperature` | 渡さない（今の世代は既定値以外を 400 で弾く） | `0`（切り替え前と同じ） |
-| tool の強制（`tool_choice: tool`） | Haiku だけ強制する。Sonnet 5.5 / Opus 5.5 は 400 になるので `auto` にして、tool の説明文で呼ばせる | 強制する |
+| tool の強制（`tool_choice: tool`） | Haiku だけ強制する。Sonnet 5.6 / Opus 5.6 は 400 になるので `auto` にして、tool の説明文で呼ばせる | 強制する |
 | `effort` | OCR・ノートは `low`、ソムリエは `medium` | 渡さない |
 | プロンプトキャッシュ | tool の定義と、ソムリエのシステムプロンプトのうち毎回同じ前半 | 付けない（旧モデルは最小長に届かない） |
 
@@ -107,9 +109,9 @@ OCR 用の画像は、フロントで長辺 1568px に縮小済み（[imageCompr
 | 環境変数 | 渡す先 | 値 | 意味 |
 | --- | --- | --- | --- |
 | `LLM_PROVIDER` | 3 つとも | `anthropic` / `bedrock` | 既定の呼び先。ID 連携の値が無ければ `anthropic` でも Bedrock だけで動く |
-| `ANTHROPIC_MODEL_OCR` | OCR | `claude-haiku-5-5` | 精度が足りなければ `claude-sonnet-5-5` などに上げる |
+| `ANTHROPIC_MODEL_OCR` | OCR | `claude-haiku-5-5` | 精度が足りなければ `claude-sonnet-5-6` などに上げる |
 | `ANTHROPIC_MODEL_NOTE` | テイスティングノート | `claude-haiku-5-5` | |
-| `ANTHROPIC_MODEL_CHAT` | ソムリエ | `claude-haiku-5-5` | 品質を見て `claude-sonnet-5-5` に上げる |
+| `ANTHROPIC_MODEL_CHAT` | ソムリエ | `claude-haiku-5-5` | 品質を見て `claude-sonnet-5-6` に上げる |
 | `BEDROCK_MODEL_ID` | 3 つとも | `jp.anthropic.claude-haiku-4-5-20251001-v1:0` | 控えのモデル（切り替え前と同じ） |
 | `ANTHROPIC_FEDERATION_RULE_ID` ほか 3 つ | 3 つとも | Claude Console の ID | ID 連携で交換するルール・組織・サービスアカウント・ワークスペース |
 
